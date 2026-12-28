@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:background_task_example/model/lat_lng.dart';
 import 'package:background_task_example/model/sembast_repository.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class LogPage extends StatefulWidget {

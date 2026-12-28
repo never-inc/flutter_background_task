@@ -1,4 +1,13 @@
-# 0.4.0
+# 0.5.0
+
+- Updated `play-services-location` to 21.4.0.
+- Updated Android builds for Gradle 9.5.0, AGP 9.3.1, and Kotlin 2.4.20,
+  which Flutter 3.50 requires.
+- Updated the example project for Flutter 3.50.4: enabled AGP's built-in Kotlin
+  and new DSL, migrated to `material_ui` and `cupertino_ui`, and updated
+  dependencies.
+
+## 0.4.0
 
 - Converted the Android plugin and example project from Groovy Gradle scripts
   to Kotlin DSL.
