@@ -25,7 +25,7 @@ class SembastRepository {
   static Future<int> add(LatLng latLng) async {
     final database = await _getDatabase();
     await database.checkForChanges();
-    return _store.add(database, latLng.toMap());
+    return await _store.add(database, latLng.toMap());
   }
 
   static Future<List<LatLng>> find({int offset = 0, required int limit}) async {
@@ -58,7 +58,7 @@ class SembastRepository {
 
     final openingDatabase = _openingDatabase;
     if (openingDatabase != null) {
-      return openingDatabase;
+      return await openingDatabase;
     }
 
     final newOpeningDatabase = _openDatabase();
@@ -74,6 +74,6 @@ class SembastRepository {
     final directory = await getApplicationDocumentsDirectory();
     await directory.create(recursive: true);
     final databasePath = p.join(directory.path, 'background_task.sqlite');
-    return _databaseFactory.openDatabase(databasePath);
+    return await _databaseFactory.openDatabase(databasePath);
   }
 }

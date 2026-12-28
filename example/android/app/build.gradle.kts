@@ -5,7 +5,8 @@ plugins {
 
 android {
     namespace = "com.example.background_task_example"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android requires API 37, which is newer than flutter.compileSdkVersion (36).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

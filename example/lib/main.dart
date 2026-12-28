@@ -5,9 +5,9 @@ import 'package:background_task/background_task.dart';
 import 'package:background_task_example/log_page.dart';
 import 'package:background_task_example/model/lat_lng.dart';
 import 'package:background_task_example/model/sembast_repository.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 @pragma('vm:entry-point')
