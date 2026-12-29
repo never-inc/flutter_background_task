@@ -1,12 +1,21 @@
 name: flutter
 
+# Pull requests run only the jobs for the changed files.
+# The default branch runs all jobs, so the badge is accurate and the caches are
+# available to pull requests.
 on:
   push:
     branches:
       - main
+    paths-ignore: &docs
+      - "**.md"
+      - "**/LICENSE"
+      - ".github/FUNDING.yml"
+      - "img/**"
   pull_request:
     branches:
       - main
+    paths-ignore: *docs
   workflow_dispatch:
 
 permissions:
@@ -14,10 +23,47 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      dart: ${{ steps.filter.outputs.dart }}
+      android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+      - name: detect changed files
+        if: github.event_name == 'pull_request'
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            dart:
+              - "lib/**"
+              - "test/**"
+              - "example/lib/**"
+              - "example/test/**"
+              - "**/pubspec.*"
+              - "**/analysis_options.yaml"
+              - ".github/workflows/flutter.yaml"
+            android:
+              - "android/**"
+              - "example/android/**"
+              - "**/pubspec.*"
+              - ".github/workflows/flutter.yaml"
+            ios:
+              - "ios/**"
+              - "example/ios/**"
+              - "**/pubspec.*"
+              - ".github/workflows/flutter.yaml"
+
   analyze_and_test:
+    needs: changes
+    if: github.event_name != 'pull_request' || needs.changes.outputs.dart == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -33,14 +79,18 @@ jobs:
       - name: dart format
         run: dart format --output=none --set-exit-if-changed lib example/lib example/test
       - name: flutter analyze
-        run: flutter analyze
+        run: flutter analyze --no-pub
       - name: flutter test
         working-directory: example
-        run: flutter test
+        run: flutter test --no-pub
 
   android:
+    needs: changes
+    if: github.event_name != 'pull_request' || needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GRADLE_OPTS: -Dorg.gradle.caching=true
     steps:
       - name: set up repository
         uses: actions/checkout@v7
@@ -49,6 +99,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
+          cache-dependency-path: |
+            android/*.gradle.kts
+            example/android/**/*.gradle.kts
+            example/android/gradle/wrapper/gradle-wrapper.properties
+            example/pubspec.lock
       - name: set up flutter
         uses: subosito/flutter-action@v2
         with:
@@ -56,13 +112,15 @@ jobs:
           cache: true
       - name: build example
         working-directory: example
-        run: flutter build apk --debug
+        run: flutter build apk --debug --target-platform android-x64
       # gradlew is not committed. The build step above generates it.
       - name: kotlin unit test
         working-directory: example/android
         run: ./gradlew :background_task:testDebugUnitTest
 
   ios:
+    needs: changes
+    if: github.event_name != 'pull_request' || needs.changes.outputs.ios == 'true'
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
