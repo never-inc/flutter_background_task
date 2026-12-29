@@ -1,5 +1,9 @@
 # background_task
 
+[![pub package](https://img.shields.io/pub/v/background_task.svg)](https://pub.dev/packages/background_task)
+[![CI](https://github.com/hukusuke1007/flutter_background_task/actions/workflows/flutter.yaml/badge.svg?branch=main)](https://github.com/hukusuke1007/flutter_background_task/actions/workflows/flutter.yaml?query=branch%3Amain)
+[![license: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/hukusuke1007/flutter_background_task/blob/main/LICENSE)
+
 [![never-light-log](./img/logo_blk.png)](https://neverjp.com)
 
 Developed with 💙 by [Never inc](https://neverjp.com/).

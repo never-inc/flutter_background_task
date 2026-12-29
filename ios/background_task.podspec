@@ -5,7 +5,7 @@ Pod::Spec.new do |s|
   s.description      = <<-DESC
 Processes location updates after a Flutter application transitions to the background.
                        DESC
-  s.homepage         = 'https://github.com/never-inc/flutter_background_task'
+  s.homepage         = 'https://github.com/hukusuke1007/flutter_background_task'
   s.license          = { :file => '../LICENSE' }
   s.author           = 'Never Inc.'
   s.source           = { :path => '.' }
